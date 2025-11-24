@@ -1,0 +1,92 @@
+﻿@model IEnumerable<MyPortafolio.Models.FileViewModel>
+@using MyPortafolio.Controllers;
+
+
+
+@{
+    
+    Layout = "_Layout";
+    ViewData["Title"] = "Gestión de archivos";
+    
+    
+}
+
+<section class="container">
+    <h2>@ViewData["Title"]</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="text-danger">@TempData["Error"]</div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="text-success">@TempData["Success"]</div>
+    }
+    @if (Context.Session.GetString("Role") == "Admin")
+    {
+        <form asp-controller="File" asp-action="Upload" method="post" enctype="multipart/form-data" class="file-upload-form">
+            @Html.AntiForgeryToken()
+        <div class="form-row">
+            <input type="file" name="file" class="form-control-file" />
+            <button type="submit" class="btn btn-primary">Subir</button>
+            <p>@ViewBag.PermittedExtensions</p>
+        </div>
+        <br />
+    </form>
+    }
+    <hr />
+
+    @if (!(Model?.Any() ?? false))
+    {
+        <p>No hay archivos subidos.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Tamaño</th>
+                    <th>Subido</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.OriginalName</td>
+                        <td>@FormatSize(f.Size)</td>
+                        <td>@f.Created.ToLocalTime().ToString("g")</td>
+                        <td>
+                            
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="File" asp-action="Download" asp-route-fileName="@f.StoredName">Descargar</a>
+                            
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="File" asp-action="Preview" asp-route-fileName="@f.StoredName" target="_blank">Ver</a>
+                            @if (Context.Session.GetString("Role") == "Admin")
+                            {
+                            <form asp-controller="File" asp-action="Delete" method="post" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="fileName" value="@f.StoredName" />
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                
+                            </form>
+                            }
+                            
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+
+@functions {
+    private static string FormatSize(long bytes)
+    {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024.0).ToString("0.##") + " KB";
+        if (bytes < 1024 * 1024 * 1024) return (bytes / (1024.0 * 1024)).ToString("0.##") + " MB";
+        return (bytes / (1024.0 * 1024 * 1024)).ToString("0.##") + " GB";
+    }
+}

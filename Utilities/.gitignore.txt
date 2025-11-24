@@ -1,0 +1,21 @@
+﻿# Visual Studio
+.vs /
+*.user
+*.csproj.user
+
+# Build results
+bin /
+obj /
+[Dd]ebug /
+[Rr]elease /
+
+# NuGet
+.nuget /
+*.nupkg
+
+# Files de desarrollo
+appsettings.Development.json
+
+# Archivos subidos (mantener carpeta pero no contenido)
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep

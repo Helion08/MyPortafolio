@@ -1,0 +1,62 @@
+﻿
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Inicio";
+    Layout = "_Layout";
+}
+
+<form asp-controller="File" asp-action="FileIndex" method="get" enctype="multipart/form-data">
+    @model IEnumerable<MyPortafolio.Models.FileViewModel>
+    @using MyPortafolio.Controllers;
+    <section>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="text-danger">@TempData["Error"]</div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="text-success">@TempData["Success"]</div>
+        }
+
+
+        @if (!(Model?.Any() ?? false))
+        {
+            <p>No hay archivos subidos.</p>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Tamaño</th>
+                        <th>Subido</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <td>@f.OriginalName</td>
+                            <td>@FormatSize(f.Size)</td>
+                            <td>@f.Created.ToLocalTime().ToString("g")</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</form>
+@functions {
+    private static string FormatSize(long bytes)
+    {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024.0).ToString("0.##") + " KB";
+        if (bytes < 1024 * 1024 * 1024) return (bytes / (1024.0 * 1024)).ToString("0.##") + " MB";
+        return (bytes / (1024.0 * 1024 * 1024)).ToString("0.##") + " GB";
+    }
+}

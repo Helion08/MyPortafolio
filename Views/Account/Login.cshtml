@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+    Layout = "_Layout";
+}
+<!DOCTYPE html>
+    <html>
+    <head>
+        <link href="~/css/style.css" rel="stylesheet" />
+    </head>
+    <body>
+    <form method="post" style="border:solid">
+        <div class="form-group">
+            <label class="input">Usuario:</label>
+            <input type="text" name="username" class="input-container" required />
+            <!-- name="username" coincide con el parámetro del controlador -->
+        </div>
+
+        <div class="form-group">
+            <label>Contraseña:</label>
+            <input type="password" name="password" class="input-container" required />
+            <!-- name="password" coincide con el parámetro del controlador -->
+        </div>
+
+        <button type="submit" class="btn-default">Entrar</button>
+    </form>
+    </body>
+    </html>
+
+<!-- Esto funciona SIN modelo -->
